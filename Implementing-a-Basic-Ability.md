@@ -13,12 +13,12 @@ This function should return in ticks the amount of time you want the cooldown fo
 How much mana the ability will consume in order to activate. Should return an integer value.
 
 ## getRequiredLevel(int currentRank)
-The level the player must be at in order to learn the ability. Typically returns are either
+The level the player must be at in order to learn the ability. Typically returns are one of
  * 0 + currentRank * 2
  * 4 + currentRank * 2
  * 6 + currentRank * 2
 
-For the 3 tiers of abilities.
+For the 3 tiers of abilities, but this is only convention any values you want are possible.
 
 ## getTargetType()
 This tells the ability what type of targeting to use. Options are:
