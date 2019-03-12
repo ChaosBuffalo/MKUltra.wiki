@@ -1,0 +1,111 @@
+The MK Spawner system is a JSON-configurable mob spawning system that is inspired by the way spawns behave on most MMOs. Each spawner will produce one mob and when that mob dies, a new mob will be chosen from the spawn list and placed at the same spot after the spawn timer has elapsed. The JSON configuration system allows you to change everything: attributes, equipment, ai tasks, and even to give the mobs new abilities similar to the ones players use in MK Ultra. The system is also extendable in order to support the production of integration mods that make use of unique attributes and behaviors implemented by modded entities. 
+
+# Introduction
+
+The spawner system is entirely data driven. JSON files can be placed either in mod assets if you are a developer looking to use the system to provide built in spawns or in the config folder if you are a content creator looking to provide unique mobs for your server.
+
+A mob definition looks like:
+
+```json
+{
+  "type": "minecraft:skeleton",
+  "name": "Skeletal Mage",
+  "attributes": [
+    "mkultrax:captain_health",
+    "mkultrax:ranged_aggro",
+    "mkultrax:follow_range"
+  ],
+  "item_options": [
+    "mkultrax:mage_helm",
+    "mkultrax:mage_chest",
+    "mkultrax:iron_1h_weapons"
+  ],
+  "abilities": [
+    "mkultra:mob_ability.fireball",
+    "mkultra:mob_ability.flamewave"
+  ],
+  "ai_modifiers": [
+    "mkultrax:remove_skeleton_ai",
+    "mkultrax:add_standard_ai"
+  ]
+}
+```
+
+### Top Level Fields
+Let's unpack this file a little, line by line. Starting out we have type, this is the registry name of the entity we want to create. Next, if you provide the 'name' field, the mob's name will be set to this. Following that a mob definition is made up of a variety of lists of resource locations pointing to other json-specified objects.
+
+### Attributes
+Attributes are very simple json objects, the definition of the mkultrax:captain_health attribute range is:
+```json
+{
+  "setter": "mkultra:max_health",
+  "min_value": 50.0,
+  "max_value": 120.0
+}
+```
+Attribute ranges are always specified by a 'setter', which is a resource location pointing to a attribute setter that must be defined by a mod developer. MK Ultra has built in ones for all of the basic stats found on mobs in minecraft, as well as some of our own custom ones.
+
+These are the currently available attribute setters:
+
+ * mkultra:max_health : sets SharedMonsterAttributes.MAX_HEALTH base value
+ * mkultra:follow_range : sets SharedMonsterAttributes.FOLLOW_RANGE base value
+ * mkultra:attack_speed : sets SharedMonsterAttributes.ATTACK_SPEED base value
+ * mkultra:armor : sets SharedMonsterAttributes.ARMOR base value
+ * mkultra:armor_tougness : sets SharedMonsterAttributes.ARMOR_TOUGHNESS base value
+ * mkultra:attack_damage : sets SharedMonsterAttributes.ATTACK_DAMAGE base value
+ * mkultra:knockback_resistance : sets SharedMonsterAttributes.KNOCKBACK_RESISTANCE base value
+ * mkultra:movement_speed : sets SharedMonsterAttributes.MOVEMENT_SPEED base value
+ * mkultra:aggro_range : sets the MKUltra MobData Aggro Range, used in certain AI behaviors
+
+Additionally if you are playing with Lycanites Mobs and the MKX Compat Mod, you will have access to:
+ * mkultrax:lycanites_level : sets the level of the lycanites mob and then applies the stat scaling as configured with lycanites configs.
+ * mkultrax:lycanites_aggro_range : equivalent to the mkultra:aggro_range but for lycanites mobs.
+ * mkultrax:lycanites_size_scale : scales the size of the lycanites mob.
+
+When attributes are applied, the value will be scaled between the provided `min_value` and `max_value` based on the level the spawner has chosen to spawn this particular mob at.
+
+### Item Options
+Let's take a look at an ItemOption example:
+```json
+{
+  "slot": "MAINHAND",
+  "choices": [
+    {
+      "item": "minecraft:iron_sword",
+      "weight": 5,
+      "min_level": 0
+    },
+    {
+      "item": "minecraft:iron_axe",
+      "weight": 5,
+      "min_level": 0
+    },
+    {
+      "item": "spartanweaponry:rapier_iron",
+      "weight": 5,
+      "min_level": 0
+    },
+    {
+      "item": "spartanweaponry:saber_iron",
+      "weight": 5,
+      "min_level": 0
+    },
+    {
+      "item": "spartanweaponry:spear_iron",
+      "weight": 5,
+      "min_level": 0
+    }
+  ]
+}
+```
+An ItemOption equips a randomly chosen item from the list of weighted choices to the specified slot.
+
+Valid slot names are:
+* MAINHAND
+* OFFHAND
+* FEET
+* LEGS
+* CHEST
+* HEAD
+
+The options themselves are defined by providing an `item`, which is the resource location for that item, a `weight`, and the `min_level` that the mob should spawn at before it has a chance to choose that option.
