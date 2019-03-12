@@ -59,7 +59,7 @@ This is the function where the actual logic of your ability should occur in. You
     }
 ```
 
-You will typically want to lookup the ability's rank and call IPlayerData::startAbility, which performs the basic logic to make sure the player has enough mana, to adjust their mana total, and to start the abilities cooldown. After that its up to you to determine the target of the ability and apply the effects. You should usually accompany those effects with some type of particle effect in order to give some visual feedback for the cast.
+You will typically want to lookup the ability's rank and call `startAbility`, which performs the basic logic to make sure the player has enough mana, to adjust their mana total, and to start the abilities cooldown. After that its up to you to determine the target of the ability and apply the effects. You should usually accompany those effects with some type of particle effect in order to give some visual feedback for the cast.
 
 # Setting the Client Side Appearance for Your Ability
 All abilities need to setup names, descriptions, and an icon.
