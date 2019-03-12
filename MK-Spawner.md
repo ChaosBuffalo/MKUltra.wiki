@@ -47,20 +47,20 @@ Attribute ranges are always specified by a 'setter', which is a resource locatio
 
 These are the currently available attribute setters:
 
- * mkultra:max_health : sets SharedMonsterAttributes.MAX_HEALTH base value
- * mkultra:follow_range : sets SharedMonsterAttributes.FOLLOW_RANGE base value
- * mkultra:attack_speed : sets SharedMonsterAttributes.ATTACK_SPEED base value
- * mkultra:armor : sets SharedMonsterAttributes.ARMOR base value
- * mkultra:armor_tougness : sets SharedMonsterAttributes.ARMOR_TOUGHNESS base value
- * mkultra:attack_damage : sets SharedMonsterAttributes.ATTACK_DAMAGE base value
- * mkultra:knockback_resistance : sets SharedMonsterAttributes.KNOCKBACK_RESISTANCE base value
- * mkultra:movement_speed : sets SharedMonsterAttributes.MOVEMENT_SPEED base value
- * mkultra:aggro_range : sets the MKUltra MobData Aggro Range, used in certain AI behaviors
+ * **mkultra:max_health** : sets SharedMonsterAttributes.MAX_HEALTH base value
+ * **mkultra:follow_range** : sets SharedMonsterAttributes.FOLLOW_RANGE base value
+ * **mkultra:attack_speed** : sets SharedMonsterAttributes.ATTACK_SPEED base value
+ * **mkultra:armor** : sets SharedMonsterAttributes.ARMOR base value
+ * **mkultra:armor_tougness** : sets SharedMonsterAttributes.ARMOR_TOUGHNESS base value
+ * **mkultra:attack_damage** : sets SharedMonsterAttributes.ATTACK_DAMAGE base value
+ * **mkultra:knockback_resistance** : sets SharedMonsterAttributes.KNOCKBACK_RESISTANCE base value
+ * **mkultra:movement_speed** : sets SharedMonsterAttributes.MOVEMENT_SPEED base value
+ * **mkultra:aggro_range** : sets the MKUltra MobData Aggro Range, used in certain AI behaviors
 
 Additionally if you are playing with Lycanites Mobs and the MKX Compat Mod, you will have access to:
- * mkultrax:lycanites_level : sets the level of the lycanites mob and then applies the stat scaling as configured with lycanites configs.
- * mkultrax:lycanites_aggro_range : equivalent to the mkultra:aggro_range but for lycanites mobs.
- * mkultrax:lycanites_size_scale : scales the size of the lycanites mob.
+ * **mkultrax:lycanites_level** : sets the level of the lycanites mob and then applies the stat scaling as configured with lycanites configs.
+ * **mkultrax:lycanites_aggro_range** : equivalent to the mkultra:aggro_range but for lycanites mobs.
+ * **mkultrax:lycanites_size_scale** : scales the size of the lycanites mob.
 
 When attributes are applied, the value will be scaled between the provided `min_value` and `max_value` based on the level the spawner has chosen to spawn this particular mob at.
 
@@ -101,11 +101,11 @@ Let's take a look at an ItemOption example:
 An ItemOption equips a randomly chosen item from the list of weighted choices to the specified slot.
 
 Valid slot names are:
-* MAINHAND
-* OFFHAND
-* FEET
-* LEGS
-* CHEST
-* HEAD
+* **MAINHAND**
+* **OFFHAND**
+* **FEET**
+* **LEGS**
+* **CHEST**
+* **HEAD**
 
 The options themselves are defined by providing an `item`, which is the resource location for that item, a `weight`, and the `min_level` that the mob should spawn at before it has a chance to choose that option.
