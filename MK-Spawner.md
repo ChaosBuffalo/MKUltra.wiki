@@ -109,3 +109,20 @@ Valid slot names are:
 * **HEAD**
 
 The options themselves are defined by providing an `item`, which is the resource location for that item, a `weight`, and the `min_level` that the mob should spawn at before it has a chance to choose that option.
+
+### Abilities
+The abilities list is just a list of resource location ids for mob abilities. Mob abilities must be implemented in code and registered by mods. At the moment, MK Ultra has the following abilities built in:
+
+* **mkultra:mob_ability.natures_remedy** : A heal over time.
+* **mkultra:mob_ability.shadow_dash** : Teleports the mob behind its target, dealing damage and withering the target.
+* **mkultra:mob_ability.fireball** : Shoots a fireball projectile.
+* **mkultra:mob_ability.fire_arrow** : Shoots a flaming arrow.
+* **mkultra:mob_ability.flame_blade** : Enchants the mob and its allies weapons dealing fire damage with every hit.
+* **mkultra:mob_ability.heal** : Heals the mob or one of its allies
+* **mkultra:mob_ability.grasping_roots** : Projectile that roots and dots the target.
+* **mkultra:mob_ability.mana_burn** : Dot that deals damage and drains mana.
+* **mkultra:mob_ability.triple_fireball** : Three fireballs at one time, not very accurate.
+* **mkultra:mob_ability.flamewave** : Point Blank Fire Damage AOE
+* **mkultra:mob_ability.full_heal** : Fully heals the target.
+
+If you want to learn more about creating your own abilities [insert link here]
