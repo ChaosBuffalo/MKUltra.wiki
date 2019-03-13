@@ -126,3 +126,46 @@ The abilities list is just a list of resource location ids for mob abilities. Mo
 * **mkultra:mob_ability.full_heal** : Fully heals the target.
 
 If you want to learn more about creating your own abilities [insert link here]
+
+### AI Modifiers
+
+A very simple AI Modifier looks like:
+```json
+{
+  "type": "REMOVE_AI",
+  "choices": [
+    {
+      "min_level": 0,
+      "task_type": "TASK",
+      "task_class": "com.lycanitesmobs.core.entity.ai.EntityAIWander"
+    }
+  ]
+}
+```
+
+The value of type should be one of the following 4 values:
+
+* ADD_TASKS : Adds new AI tasks to the entity.
+* REMOVE_AI : Removes the specified tasks from the entity if they are present.
+* REMOVE_ALL_TASKS : Clears the Entity's Task list.
+* REMOVE_ALL_TARGET_TASKS : Clears the Entity's Target Task list.
+
+`ADD_TASKS` and `REMOVE_AI` should both have a list of choices objects. For remove tasks it should look like:
+
+```json
+{
+   "min_level": 0,
+   "task_type": "TASK",
+   "task_class": "com.lycanitesmobs.core.entity.ai.EntityAIWander"
+}
+```
+
+Tasks will only be added to mobs that have a level above the `min_level` specified.
+
+`task_type` should be one of 2 values: 'TASK' or 'TARGET_TASK'. They should correspond to whether the task you want to remove appears in target tasks or tasks.
+
+`task_class` needs to be full java classpath for the AI task you would like to remove.
+
+For add tasks the choices look like:
+
+`
