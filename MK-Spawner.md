@@ -240,3 +240,7 @@ First you must provide `generator` a resource location corresponding to an AI ta
 
 Additionally if you are playing with Lycanites Mobs and the MKX Compat Mod, you will have access to:
 * **mkultrax:lycanites_leash_range** : The equivalent of mkultra:leash_range but for Lycanites mobs.
+
+The `priority` field controls the order of precedence for AI behaviors. A lower number makes it more important.
+
+### Custom Setters
