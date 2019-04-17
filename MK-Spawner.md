@@ -108,7 +108,7 @@ Valid slot names are:
 * **CHEST**
 * **HEAD**
 
-The options themselves are defined by providing an `item`, which is the resource location for that item, a `weight`, and the `min_level` that the mob should spawn at before it has a chance to choose that option.
+The options themselves are defined by providing an `item`, which is the resource location for that item, a `weight`, and the `min_level` that the mob should spawn at before it has a chance to choose that option. You can also provide a `drop_chance`, which should be a value between 0 and 1.0. The default is 0, which means the mob will never drop the item.
 
 ### Abilities
 The abilities list is just a list of resource location ids for mob abilities. Mob abilities must be implemented in code and registered by mods. At the moment, MK Ultra has the following abilities built in:
