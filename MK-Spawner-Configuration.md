@@ -277,3 +277,6 @@ Here is an example of spawning a Beholder.
 ```
 
 Custom modifiers always take a `setter` field which corresponds to the type of custom modifier. These will be exposed by various mods. In addition they can take any other valid json field and you will have to consult with the specific modifiers implementation to know for sure how to format it. The current 2 we have implemented are detailed above.
+
+# File Locations
+You can either define your spawn configs inside the config/mkultra/spawn folder, in which case all of your definitions will have the `mkultra` Resource Location domain, or mods can actually define spawns as part of their static resources using `resources/assets/modid/spawn` in which case they will have the `modid` of the mod they are loaded under.
