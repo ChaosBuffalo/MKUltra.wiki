@@ -11,22 +11,22 @@ A mob definition looks like:
   "type": "minecraft:skeleton",
   "name": "Skeletal Mage",
   "attributes": [
-    "mkultrax:captain_health",
-    "mkultrax:ranged_aggro",
-    "mkultrax:follow_range"
+    "mkultra:captain_health",
+    "mkultra:ranged_aggro",
+    "mkultra:follow_range"
   ],
   "item_options": [
-    "mkultrax:mage_helm",
-    "mkultrax:mage_chest",
-    "mkultrax:iron_1h_weapons"
+    "mkultra:mage_helm",
+    "mkultra:mage_chest",
+    "mkultra:iron_1h_weapons"
   ],
   "abilities": [
     "mkultra:mob_ability.fireball",
     "mkultra:mob_ability.flamewave"
   ],
   "ai_modifiers": [
-    "mkultrax:remove_skeleton_ai",
-    "mkultrax:add_standard_ai"
+    "mkultra:remove_skeleton_ai",
+    "mkultra:add_standard_ai"
   ]
 }
 ```
