@@ -231,7 +231,7 @@ First you must provide `generator` a resource location corresponding to an AI ta
 * **mkultra:long_range_watch_closest** : A replacement for the original watch closest AI that separates the distance at which the mob starts watching from the distance at which it starts following. This way mobs can 'see' a player before they actually begin attacking and thus give warning that they are about to aggro.
 * **mkultra:beneficial_spells** : A behavior that allows the mob to cast beneficial spells on itself and nearby allies.
 * **mkultra:no_strafe_buffs** : A variation on the beneficial spells behavior that does not perform strafing while casting. Useful for melee oriented mobs.
-* **aggro_target** : An alternate target acquisition AI that separates follow distance from aggro distance. This way mobs will chase for longer than they aggro. Mobs will respect their `mkultra:aggro_range` attribute using this behavior.
+* **mkultra:aggro_target** : An alternate target acquisition AI that separates follow distance from aggro distance. This way mobs will chase for longer than they aggro. Mobs will respect their `mkultra:aggro_range` attribute using this behavior.
 * **mkultra:offensive_spells** : A behavior that allows the mob to cast hostile spells on its targets.
 * **mkultra:no_strafe_spells** : A variation on the offensive spells behavior that does not perform strafing while casting. Useful for melee oriented mobs.
 * **mkultra:leash_range** : A behavior that adds a leash range to the mobs, after their target exits the leash range they will return to their spawner instead of continuing to pursue.
