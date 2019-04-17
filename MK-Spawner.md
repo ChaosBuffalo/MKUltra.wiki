@@ -174,4 +174,69 @@ Tasks will only be added to mobs that have a level above the `min_level` specifi
 
 For add tasks the choices look like:
 
-`
+```
+{
+  "type": "ADD_TASKS",
+  "choices": [
+    {
+      "min_level": 0,
+      "priority": 4,
+      "task_type": "TASK",
+      "generator": "mkultra:no_strafe_buffs"
+    },
+    {
+      "min_level": 0,
+      "priority": 2,
+      "task_type": "TARGET_TASK",
+      "generator": "mkultra:aggro_target"
+    },
+    {
+      "min_level": 0,
+      "priority": 4,
+      "task_type": "TASK",
+      "generator": "mkultra:no_strafe_spells"
+    },
+    {
+      "min_level": 0,
+      "priority": 6,
+      "task_type": "TASK",
+      "generator": "mkultra:long_range_watch_closest"
+    },
+    {
+      "min_level": 0,
+      "priority": 1,
+      "task_type": "TASK",
+      "generator": "mkultra:leash_range"
+    },
+    {
+      "min_level": 0,
+      "priority": 1,
+      "task_type": "TARGET_TASK",
+      "generator": "mkultra:hurt_target"
+    },
+    {
+      "min_level": 0,
+      "priority": 5,
+      "task_type": "TASK",
+      "generator": "mkultra:attack_target"
+    }
+  ]
+}
+```
+
+`min_level` and `task_type` are the same as for the remove task, the other 2 fields are unique for the adding task functionality.
+
+First you must provide `generator` a resource location corresponding to an AI task generator. These generators are made by modders who want to expose some of their unique functionality to the MK Spawner config system. MK Ultra itself comes with quite a few:
+
+* **mkultra:long_range_watch_closest** : A replacement for the original watch closest AI that separates the distance at which the mob starts watching from the distance at which it starts following. This way mobs can 'see' a player before they actually begin attacking and thus give warning that they are about to aggro.
+* **mkultra:beneficial_spells** : A behavior that allows the mob to cast beneficial spells on itself and nearby allies.
+* **mkultra:no_strafe_buffs** : A variation on the beneficial spells behavior that does not perform strafing while casting. Useful for melee oriented mobs.
+* **aggro_target** : An alternate target acquisition AI that separates follow distance from aggro distance. This way mobs will chase for longer than they aggro. Mobs will respect their `mkultra:aggro_range` attribute using this behavior.
+* **mkultra:offensive_spells** : A behavior that allows the mob to cast hostile spells on its targets.
+* **mkultra:no_strafe_spells** : A variation on the offensive spells behavior that does not perform strafing while casting. Useful for melee oriented mobs.
+* **mkultra:leash_range** : A behavior that adds a leash range to the mobs, after their target exits the leash range they will return to their spawner instead of continuing to pursue.
+* **mkultra:hurt_target** : A behavior that changes the call for help AI to use the relevant TargetingAPI calls which means it will respect a whole lot of targeting details not found in vanilla.
+* **mkultra:attack_target** : A replacement melee attack target that respects the attack speed of the mobs equipped weapon if available. 
+
+Additionally if you are playing with Lycanites Mobs and the MKX Compat Mod, you will have access to:
+* **mkultrax:lycanites_leash_range** : The equivalent of mkultra:leash_range but for Lycanites mobs.
