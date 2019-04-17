@@ -32,7 +32,7 @@ A mob definition looks like:
 ```
 
 ### Top Level Fields
-Let's unpack this file a little, line by line. Starting out we have type, this is the registry name of the entity we want to create. Next, if you provide the 'name' field, the mob's name will be set to this. Following that a mob definition is made up of a variety of lists of resource locations pointing to other json-specified objects.
+Let's unpack this file a little, line by line. Starting out we have `type`, this is the registry name of the entity we want to create. Next, if you provide the `name` field, the mob's name will be set to this. If you want to add custom loot to the mob you can also add a `additional_loot` field with the name of the loot table you want it to use. Following that a mob definition is made up of a variety of lists of resource locations pointing to other json-specified objects.
 
 ### Attributes
 Attributes are very simple json objects, the definition of the mkultrax:captain_health attribute range is:
@@ -243,4 +243,37 @@ Additionally if you are playing with Lycanites Mobs and the MKX Compat Mod, you 
 
 The `priority` field controls the order of precedence for AI behaviors. A lower number makes it more important.
 
-### Custom Setters
+### Custom Modifiers
+The MK Spawner system has built in support for extensions that allow mods to make their custom features available for json configuration. In the future perhaps other mods will build support for the spawning system into their own mods, but we will also be exposing functionality using the MKX compatibility mod. At the moment there are 2 custom modifiers available. Both of these are only available if you have both MKX and Lycanite's Mobs.
+
+* **mkultrax:set_subspecies** : This lets you control the subspecies of a lycanite's mob. It takes one argument: `subspecies_index` which is an integer.
+* **mkultrax:ai_overide** : This feature is only available on a branch of lycanites at the moment so don't use it just yet, but we're working with Lycanite to make his mobs more in line with our AI behaviors. This allows you to completely override the targeting behavior of lycanites mobs. IT takes one argument: `do_override`, which should be set to 'true'.
+
+Here is an example of spawning a Beholder.
+```
+{
+  "type": "mountainmobs:beholder",
+  "name": "Test Beholder",
+  "custom_modifiers": [
+    {
+      "setter": "mkultrax:set_subspecies",
+      "subspecies_index": 1
+    },
+    {
+      "setter": "mkultrax:ai_override",
+      "do_override": true
+    }
+  ],
+  "attributes": [
+    "mkultra:lycanites_level",
+    "mkultra:lycanites_aggro_range",
+    "mkultra:lycanites_tiny_size"
+  ],
+  "ai_modifiers": [
+    "mkultra:remove_lycanites_ai",
+    "mkultra:add_lycanites_ai"
+  ]
+}
+```
+
+Custom modifiers always take a `setter` field which corresponds to the type of custom modifier. These will be exposed by various mods. In addition they can take any other valid json field and you will have to consult with the specific modifiers implementation to know for sure how to format it. The current 2 we have implemented are detailed above.
