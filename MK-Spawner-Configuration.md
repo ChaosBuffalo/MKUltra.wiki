@@ -247,7 +247,7 @@ The `priority` field controls the order of precedence for AI behaviors. A lower 
 The MK Spawner system has built in support for extensions that allow mods to make their custom features available for json configuration. In the future perhaps other mods will build support for the spawning system into their own mods, but we will also be exposing functionality using the MKX compatibility mod. At the moment there are 2 custom modifiers available. Both of these are only available if you have both MKX and Lycanite's Mobs.
 
 * **mkultrax:set_subspecies** : This lets you control the subspecies of a lycanite's mob. It takes one argument: `subspecies_index` which is an integer.
-* **mkultrax:ai_overide** : This feature is only available on a branch of lycanites at the moment so don't use it just yet, but we're working with Lycanite to make his mobs more in line with our AI behaviors. This allows you to completely override the targeting behavior of lycanites mobs. IT takes one argument: `do_override`, which should be set to 'true'.
+* **mkultrax:ai_overide** : This feature is only available on a branch of lycanites at the moment so don't use it just yet, but we're working with Lycanite to make his mobs more in line with our AI behaviors. This allows you to completely override the targeting behavior of lycanites mobs. It takes one argument: `do_override`, which should be set to 'true'.
 
 Here is an example of spawning a Beholder.
 ```
@@ -277,6 +277,7 @@ Here is an example of spawning a Beholder.
 ```
 
 Custom modifiers always take a `setter` field which corresponds to the type of custom modifier. These will be exposed by various mods. In addition they can take any other valid json field and you will have to consult with the specific modifiers implementation to know for sure how to format it. The current 2 we have implemented are detailed above.
+
 
 # File Locations
 You can either define your spawn configs inside the `config/mkultra/spawn` folder, in which case all of your definitions will have the `mkultra` Resource Location domain, or mods can actually define spawns as part of their static resources using `resources/assets/modid/spawn` in which case they will have the `modid` of the mod they are loaded under.
