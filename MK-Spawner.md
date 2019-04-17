@@ -124,6 +124,12 @@ The abilities list is just a list of resource location ids for mob abilities. Mo
 * **mkultra:mob_ability.triple_fireball** : Three fireballs at one time, not very accurate.
 * **mkultra:mob_ability.flamewave** : Point Blank Fire Damage AOE
 * **mkultra:mob_ability.full_heal** : Fully heals the target.
+* **mkultra:mob_ability.drown** : A magic DoT projectile.
+* **mkultra:mob_ability.repulse** : Knocks enemies away from the caster.
+* **mkultra:mob_ability.poison_arrow** : Shoots a poison arrow. 
+* **mkultra:mob_ability.warp_dash** : A dash attack.
+* **mkultra:mob_ability.whirlpool** : Casts an aoe that damages and tosses enemies around.
+* **mkultra:mob_ability.power_word_summon** : Summons the target in front of the caster and slows them.
 
 If you want to learn more about creating your own abilities [insert link here]
 
