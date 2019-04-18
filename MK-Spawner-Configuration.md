@@ -151,10 +151,10 @@ A very simple AI Modifier looks like:
 
 The value of type should be one of the following 4 values:
 
-* ADD_TASKS : Adds new AI tasks to the entity.
-* REMOVE_AI : Removes the specified tasks from the entity if they are present.
-* REMOVE_ALL_TASKS : Clears the Entity's Task list.
-* REMOVE_ALL_TARGET_TASKS : Clears the Entity's Target Task list.
+* **ADD_TASKS** : Adds new AI tasks to the entity.
+* **REMOVE_AI** : Removes the specified tasks from the entity if they are present.
+* **REMOVE_ALL_TASKS** : Clears the Entity's Task list.
+* **REMOVE_ALL_TARGET_TASKS** : Clears the Entity's Target Task list.
 
 `ADD_TASKS` and `REMOVE_AI` should both have a list of choices objects. For remove tasks it should look like:
 
