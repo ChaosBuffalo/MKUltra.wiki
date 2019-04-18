@@ -162,7 +162,7 @@ The value of type should be one of the following 4 values:
 {
    "min_level": 0,
    "task_type": "TASK",
-   "task_class": "com.lycanitesmobs.core.entity.ai.EntityAIWander"
+   "task_class": "net.minecraft.entity.ai.EntityAIWatchClosest"
 }
 ```
 
@@ -277,6 +277,96 @@ Here is an example of spawning a Beholder.
 ```
 
 Custom modifiers always take a `setter` field which corresponds to the type of custom modifier. These will be exposed by various mods. In addition they can take any other valid json field and you will have to consult with the specific modifiers implementation to know for sure how to format it. The current 2 we have implemented are detailed above.
+
+## Spawn Lists
+
+MKSpawners use spawn lists somewhat similar to how vanilla spawners work, however these are also specced out in json, they look like:
+
+```
+{
+  "options": [
+    {
+      "definition": "mkultra:skeletal_fire_knight",
+      "weight": 10.0
+    },
+    {
+      "definition": "mkultra:skeletal_cleric",
+      "weight": 10.0
+    }
+  ]
+}
+```
+
+The `options` field should contain an array of objects contained both a `definition` field that corresponds to the resource location for your mob definition, and the `weight` which will determine how likely that mob is to spawn (higher is more likely). 
+
+## Mob Factions
+
+The final organization unit is the `Mob Faction`. These organize mobs into intelligent groups like 'ranged mobs', 'healing mobs', 'melee mobs', 'bosses', or whatever, the groups themselves are entirely up to the creator of the faction. Factions server 2 purposes: 
+
+* All mobs spawned from the same faction will consider each other allies and work together.
+* This allows content creators to easily build out an intelligently organized content template that can still be randomized at generation time, built for use in tools like Recurrent Complex. 
+
+A faction looks like:
+
+```
+{
+  "groups": {
+    "melee_grunts": [
+      {
+        "spawn_list": "mkultra:skeletal_grunts",
+        "weight": 1.0
+      }
+    ],
+    "melee_captains": [
+      {
+        "spawn_list": "mkultra:skeletal_skulkers",
+        "weight": 1.0
+      }
+    ],
+    "ranged_grunts": [
+      {
+        "spawn_list": "mkultra:skeletal_acolytes",
+        "weight": 1.0
+      },
+      {
+        "spawn_list": "mkultra:skeletal_archers",
+        "weight": 1.0
+      }
+    ],
+    "ranged_captain": [
+      {
+        "spawn_list": "mkultra:skeletal_mages",
+        "weight": 1.0
+      }
+    ],
+    "support_grunts": [
+      {
+        "spawn_list": "mkultra:skeletal_novices",
+        "weight": 1.0
+      }
+    ],
+    "support_captains": [
+      {
+        "spawn_list": "mkultra:skeletal_clerics",
+        "weight": 1.0
+      }
+    ],
+    "bosses": [
+      {
+        "spawn_list": "mkultra:skeletal_fire_knights",
+        "weight": 1.0
+      },
+      {
+        "spawn_list": "mkultra:skeletal_archons",
+        "weight": 1.0
+      }
+    ]
+  }
+```
+
+Like before, each individual object has a `weight` which corresponds to the chance that this option will be picked and now a `spawn_list` which corresponds to the resource location for that spawn list.
+
+The top level field of `groups` should contain an object with keys of your choice corresponding to the mob groups you want to have show up on your spawners in-game gui. For instance in the above example a spawner with the `bosses` group would have an equal chance to pick either the `mkultra:skeletal_fire_knights` spawn list or the `mkultra:skeletal_archons` spawn list as its final list. When first placed down in creative mode the spawner would just know it was going to have a spawn list from the `bosses` group, it won't be until a player approaches it in survival mode that it locks into the final spawn. Mobs from only that spawn list will then spawn when players are in range.
 
 
 # File Locations
