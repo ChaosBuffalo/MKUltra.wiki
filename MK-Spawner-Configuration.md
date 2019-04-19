@@ -2,6 +2,8 @@ The MK Spawner system is a JSON-configurable mob spawning system that is inspire
 
 # Introduction
 
+If you just want to see what the files look like, check out the starter set we maintain here: https://github.com/ChaosBuffalo/MKSpawnConfig
+
 The spawner system is entirely data driven. JSON files can be placed either in mod assets if you are a developer looking to use the system to provide built in spawns or in the config folder if you are a content creator looking to provide unique mobs for your server.
 
 A mob definition looks like:
